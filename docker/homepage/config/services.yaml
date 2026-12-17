@@ -22,7 +22,7 @@
         server: local
         container: navidrome
 
-- Home & Gaming:
+- Home, Gaming & Tools:
     - Home Assistant:
         icon: home-assistant.svg
         href: http://192.168.1.10:8123
@@ -44,6 +44,12 @@
         description: PS5 package transfers
         server: local
         container: ps5upload
+    - Stirling-PDF:
+        icon: stirling-pdf.svg
+        href: http://192.168.1.10:8082
+        description: Local PDF toolbox & OCR
+        server: local
+        container: stirling-pdf
 
 - Media Automation:
     - Sonarr:

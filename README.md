@@ -21,6 +21,7 @@ Infrastructure-as-code snapshot of **`pihub`** (`192.168.1.10`, Tailscale `100.6
 | `navidrome` | Navidrome | `:4533` — Subsonic music streaming |
 | `arr` | **Core:** Sonarr (`:8989`), Radarr (`:7878`), Bazarr (`:6767`), Prowlarr (`:9696`), SABnzbd (`:8080`), qBittorrent (`:8085`, `6881`), Seerr (`:5055`), Unpackerr, Recyclarr v8<br>**`profiles: [music]`:** Lidarr (`:8686`, `flac2mp3` V0), Gluetun (PrivadoVPN NL), slskd (`:5030`), Soularr | Single `/mnt/storage/data` mount for atomic moves & hardlinks; `4K + fallback` and `1080p` TRaSH WEB profiles synced daily by Recyclarr; `fix-ptbr.sh` relabels embedded pt-BR tracks on import |
 | `ps5upload` | `ps5upload-engine-webui` | `:19113` (HTTP) / `:19114` (HTTPS), `PS5_ADDR=192.168.1.11`, mounts `/mnt/storage/data/torrents/ps5:/pkgs:ro` |
+| `stirling-pdf` | Stirling-PDF | `:8082` — Private local PDF toolbox & OCR (`en_GB`, `pt_PT`) |
 | `homeassistant` | Home Assistant Container (+ HACS & Tuya Local) | `:8123` (host network, no `/run/dbus` so Pi Bluetooth stays dedicated to DualSense), local control of Baxi ACs & hot water heat pump + actionable away AC alert |
 | `homepage` | Homepage | `:3000` — Restrained dark Operate-mode dashboard with live widgets, full-card links, and inline Retro Console toggle |
 

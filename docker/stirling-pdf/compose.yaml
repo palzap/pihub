@@ -1,0 +1,19 @@
+services:
+  stirling-pdf:
+    image: docker.stirlingpdf.com/stirlingtools/stirling-pdf:latest
+    container_name: stirling-pdf
+    restart: unless-stopped
+    ports:
+      - "8082:8080"
+    environment:
+      TZ: Europe/Lisbon
+      DOCKER_ENABLE_SECURITY: "false"
+      LANGS: en_GB,pt_PT
+    volumes:
+      - ./configs:/configs
+      - ./tessdata:/usr/share/tessdata
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"

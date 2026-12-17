@@ -12,10 +12,10 @@ layout:
     icon: mdi-play-circle-outline
     style: row
     columns: 3
-  Home & Gaming:
+  Home, Gaming & Tools:
     icon: mdi-home-automation
     style: row
-    columns: 3
+    columns: 4
   Media Automation:
     icon: mdi-download-network-outline
     style: row

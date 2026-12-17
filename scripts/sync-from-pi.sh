@@ -19,6 +19,8 @@ for f in settings.yaml widgets.yaml services.yaml docker.yaml bookmarks.yaml cus
   scp -q "$HOST:~/docker/homepage/config/$f" "$REPO/docker/homepage/config/$f" 2>/dev/null || true
 done
 scp -q "$HOST:~/docker/ps5upload/compose.yaml" "$REPO/docker/ps5upload/compose.yaml"
+mkdir -p "$REPO/docker/stirling-pdf"
+scp -q "$HOST:~/docker/stirling-pdf/compose.yaml" "$REPO/docker/stirling-pdf/compose.yaml"
 scp -q "$HOST:~/docker/homeassistant/compose.yaml" "$REPO/docker/homeassistant/compose.yaml"
 for f in configuration.yaml automations.yaml scripts.yaml scenes.yaml; do
   scp -q "$HOST:~/docker/homeassistant/config/$f" "$REPO/docker/homeassistant/config/$f" 2>/dev/null || true
