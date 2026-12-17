@@ -14,6 +14,7 @@ services:
       TZ: Europe/Lisbon
       PS5_ADDR: "192.168.1.11"
       PS5UPLOAD_ALLOW_IP: "192.168.1.0/24,100.64.0.0/10"
+      PS5UPLOAD_ALLOW_HOST: "ps5.palzap.dev"
       PS5UPLOAD_BROWSE_ROOTS: "/pkgs"
     volumes:
       - ./data:/data

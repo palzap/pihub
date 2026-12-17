@@ -15,15 +15,16 @@ Infrastructure-as-code snapshot of **`pihub`** (`192.168.1.10`, Tailscale `100.6
 ### Docker Stacks (`docker/`)
 | Stack | Services | Ports / Notes |
 |---|---|---|
-| `dockge` | Dockge | `:5001` — Web UI managing `~/docker/*` |
-| `pihole` | Pi-hole v6 + Unbound (`klutchell/unbound`) | `:8081/admin`, DNS `:53` → Unbound `127.0.0.1#5335` (recursive DNSSEC) |
-| `jellyfin` | Jellyfin | `:8096` (host network, Direct Play for Xiaomi TV Box S 3rd Gen + LG B4) |
-| `navidrome` | Navidrome | `:4533` — Subsonic music streaming |
-| `arr` | **Core:** Sonarr (`:8989`), Radarr (`:7878`), Bazarr (`:6767`), Prowlarr (`:9696`), SABnzbd (`:8080`), qBittorrent (`:8085`, `6881`), Seerr (`:5055`), Unpackerr, Recyclarr v8<br>**`profiles: [music]`:** Lidarr (`:8686`, `flac2mp3` V0), Gluetun (PrivadoVPN NL), slskd (`:5030`), Soularr | Single `/mnt/storage/data` mount for atomic moves & hardlinks; `4K + fallback` and `1080p` TRaSH WEB profiles synced daily by Recyclarr; `fix-ptbr.sh` relabels embedded pt-BR tracks on import |
-| `ps5upload` | `ps5upload-engine-webui` | `:19113` (HTTP) / `:19114` (HTTPS), `PS5_ADDR=192.168.1.11`, mounts `/mnt/storage/data/torrents/ps5:/pkgs:ro` |
-| `stirling-pdf` | Stirling-PDF | `:8082` — Private local PDF toolbox & OCR (`en_GB`, `pt_PT`) |
-| `homeassistant` | Home Assistant Container (+ HACS & Tuya Local) | `:8123` (host network, no `/run/dbus` so Pi Bluetooth stays dedicated to DualSense), local control of Baxi ACs & hot water heat pump + actionable away AC alert |
-| `homepage` | Homepage | `:3000` — Restrained dark Operate-mode dashboard with live widgets, full-card links, and inline Retro Console toggle |
+| `dockge` | Dockge | `https://dockge.palzap.dev` (`:5001`) — Web UI managing `~/docker/*` |
+| `caddy` | Caddy (`caddy-cloudflare`) | `:80`/`:443` — Reverse proxy + auto Let's Encrypt wildcard TLS (`palzap.dev`, `*.palzap.dev`) via Cloudflare DNS-01 |
+| `pihole` | Pi-hole v6 + Unbound (`klutchell/unbound`) | `https://pihole.palzap.dev` (`:8081/admin`), DNS `:53` → Unbound `127.0.0.1#5335` (recursive DNSSEC) + local wildcard `*.palzap.dev → 192.168.1.10` |
+| `jellyfin` | Jellyfin | `https://jellyfin.palzap.dev` (`:8096`, host network, Direct Play for Xiaomi TV Box S 3rd Gen + LG B4) |
+| `navidrome` | Navidrome | `https://music.palzap.dev` (`:4533`) — Subsonic music streaming |
+| `arr` | **Core:** Sonarr (`sonarr.palzap.dev`), Radarr (`radarr.palzap.dev`), Bazarr (`bazarr.palzap.dev`), Prowlarr (`prowlarr.palzap.dev`), SABnzbd (`sab.palzap.dev`), qBittorrent (`qbit.palzap.dev`), Seerr (`seerr.palzap.dev`), Unpackerr, Recyclarr v8<br>**`profiles: [music]`:** Lidarr (`lidarr.palzap.dev`, `flac2mp3` V0), Gluetun (PrivadoVPN NL), slskd (`slskd.palzap.dev`), Soularr | Single `/mnt/storage/data` mount for atomic moves & hardlinks; `4K + fallback` and `1080p` TRaSH WEB profiles synced daily by Recyclarr; `fix-ptbr.sh` relabels embedded pt-BR tracks on import |
+| `ps5upload` | `ps5upload-engine-webui` | `https://ps5.palzap.dev` (`:19113`/`19114`), `PS5_ADDR=192.168.1.11`, mounts `/mnt/storage/data/torrents/ps5:/pkgs:ro` |
+| `stirling-pdf` | Stirling-PDF | `https://pdf.palzap.dev` (`:8082`) — Private local PDF toolbox & OCR (`en_GB`, `pt_PT`) |
+| `homeassistant` | Home Assistant Container (+ HACS & Tuya Local) | `https://ha.palzap.dev` (`:8123`, host network, no `/run/dbus` so Pi Bluetooth stays dedicated to DualSense), local control of Baxi ACs & hot water heat pump + actionable away AC alert |
+| `homepage` | Homepage | `https://palzap.dev` / `https://home.palzap.dev` (`:3000`) — Restrained dark Operate-mode dashboard with live widgets, full-card links, and inline Retro Console toggle (`https://retro.palzap.dev`) |
 
 ### Retro Console (`retro/`)
 * Auto-logs in `palzap` on `tty1` → `~/.bash_profile` → `~/.retroarch-launch.sh` → `cage` Wayland kiosk (1080p@60) → **ES-DE** + **RetroArch 1.20** (`vulkan` video + native `pipewire` audio, `gl` per-core override for Mupen64Plus-Next/GLideN64).

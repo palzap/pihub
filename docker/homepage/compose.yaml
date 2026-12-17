@@ -7,7 +7,7 @@ services:
     ports:
       - 3000:3000
     environment:
-      HOMEPAGE_ALLOWED_HOSTS: 192.168.1.10:3000,pihub:3000,pihub.local:3000,100.64.109.88:3000
+      HOMEPAGE_ALLOWED_HOSTS: palzap.dev,home.palzap.dev,192.168.1.10:3000,pihub:3000,pihub.local:3000,100.64.109.88:3000
       PUID: 1000
       PGID: 985
       TZ: Europe/Lisbon

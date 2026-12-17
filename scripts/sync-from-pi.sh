@@ -19,8 +19,10 @@ for f in settings.yaml widgets.yaml services.yaml docker.yaml bookmarks.yaml cus
   scp -q "$HOST:~/docker/homepage/config/$f" "$REPO/docker/homepage/config/$f" 2>/dev/null || true
 done
 scp -q "$HOST:~/docker/ps5upload/compose.yaml" "$REPO/docker/ps5upload/compose.yaml"
-mkdir -p "$REPO/docker/stirling-pdf"
+mkdir -p "$REPO/docker/stirling-pdf" "$REPO/docker/caddy"
 scp -q "$HOST:~/docker/stirling-pdf/compose.yaml" "$REPO/docker/stirling-pdf/compose.yaml"
+scp -q "$HOST:~/docker/caddy/compose.yaml" "$REPO/docker/caddy/compose.yaml"
+scp -q "$HOST:~/docker/caddy/Caddyfile" "$REPO/docker/caddy/Caddyfile"
 scp -q "$HOST:~/docker/homeassistant/compose.yaml" "$REPO/docker/homeassistant/compose.yaml"
 for f in configuration.yaml automations.yaml scripts.yaml scenes.yaml; do
   scp -q "$HOST:~/docker/homeassistant/config/$f" "$REPO/docker/homeassistant/config/$f" 2>/dev/null || true
@@ -49,6 +51,7 @@ ssh -o BatchMode=yes "$HOST" 'grep -A15 "^\[games\]" /etc/samba/smb.conf' > "$RE
 
 # Regenerate redacted templates
 ssh -o BatchMode=yes "$HOST" 'sed -E "s/^([^#=]+)=.*/\1=CHANGE_ME/" ~/docker/pihole/.env' > "$REPO/docker/pihole/.env.example"
+ssh -o BatchMode=yes "$HOST" 'sed -E "s/^([^#=]+)=.*/\1=CHANGE_ME/" ~/docker/caddy/.env' > "$REPO/docker/caddy/.env.example"
 ssh -o BatchMode=yes "$HOST" 'sed -E "s/^([^#=]+)=.*/\1=CHANGE_ME/" ~/docker/arr/.env' > "$REPO/docker/arr/.env.example"
 ssh -o BatchMode=yes "$HOST" 'sed -E "s/^([^#=]+)=.*/\1=CHANGE_ME/" ~/docker/homepage/.env' > "$REPO/docker/homepage/.env.example"
 ssh -o BatchMode=yes "$HOST" 'sed -E "s/^([^:#]+):.*/\1: CHANGE_ME/" ~/docker/arr/recyclarr/secrets.yml' > "$REPO/docker/arr/recyclarr/secrets.yml.example"

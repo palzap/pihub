@@ -1,13 +1,13 @@
 - Media:
     - Jellyfin:
         icon: jellyfin.svg
-        href: http://192.168.1.10:8096
+        href: https://jellyfin.palzap.dev
         description: Movies, TV & music
         server: local
         container: jellyfin
     - Seerr:
         icon: jellyseerr.svg
-        href: http://192.168.1.10:5055
+        href: https://seerr.palzap.dev
         description: Request movies & shows
         server: local
         container: seerr
@@ -17,7 +17,7 @@
           key: {{HOMEPAGE_VAR_SEERR}}
     - Navidrome:
         icon: navidrome.svg
-        href: http://192.168.1.10:4533
+        href: https://music.palzap.dev
         description: Music streaming
         server: local
         container: navidrome
@@ -25,7 +25,7 @@
 - Home, Gaming & Tools:
     - Home Assistant:
         icon: home-assistant.svg
-        href: http://192.168.1.10:8123
+        href: https://ha.palzap.dev
         description: Smart home & climate
         server: local
         container: homeassistant
@@ -35,18 +35,18 @@
         widget:
           type: iframe
           name: retroconsole
-          src: http://192.168.1.10:8099/mini
+          src: https://retro.palzap.dev/mini
           classes: h-12
           allowScrolling: "no"
     - PS5Upload:
         icon: mdi-sony-playstation
-        href: http://192.168.1.10:19113
+        href: https://ps5.palzap.dev
         description: PS5 package transfers
         server: local
         container: ps5upload
     - Stirling-PDF:
         icon: stirling-pdf.svg
-        href: http://192.168.1.10:8082
+        href: https://pdf.palzap.dev
         description: Local PDF toolbox & OCR
         server: local
         container: stirling-pdf
@@ -54,7 +54,7 @@
 - Media Automation:
     - Sonarr:
         icon: sonarr.svg
-        href: http://192.168.1.10:8989
+        href: https://sonarr.palzap.dev
         description: TV series
         server: local
         container: sonarr
@@ -64,7 +64,7 @@
           key: {{HOMEPAGE_VAR_SONARR}}
     - Radarr:
         icon: radarr.svg
-        href: http://192.168.1.10:7878
+        href: https://radarr.palzap.dev
         description: Movies
         server: local
         container: radarr
@@ -74,7 +74,7 @@
           key: {{HOMEPAGE_VAR_RADARR}}
     - Bazarr:
         icon: bazarr.svg
-        href: http://192.168.1.10:6767
+        href: https://bazarr.palzap.dev
         description: Subtitles (PT / EN)
         server: local
         container: bazarr
@@ -84,7 +84,7 @@
           key: {{HOMEPAGE_VAR_BAZARR}}
     - Prowlarr:
         icon: prowlarr.svg
-        href: http://192.168.1.10:9696
+        href: https://prowlarr.palzap.dev
         description: Indexers
         server: local
         container: prowlarr
@@ -94,7 +94,7 @@
           key: {{HOMEPAGE_VAR_PROWLARR}}
     - SABnzbd:
         icon: sabnzbd.svg
-        href: http://192.168.1.10:8080
+        href: https://sab.palzap.dev
         description: Usenet downloader
         server: local
         container: sabnzbd
@@ -104,7 +104,7 @@
           key: {{HOMEPAGE_VAR_SABNZBD}}
     - qBittorrent:
         icon: qbittorrent.svg
-        href: http://192.168.1.10:8085
+        href: https://qbit.palzap.dev
         description: Torrents & PS5 seeding
         server: local
         container: qbittorrent
@@ -115,7 +115,7 @@
           password: {{HOMEPAGE_VAR_QBITTORRENT}}
     - Lidarr:
         icon: lidarr.svg
-        href: http://192.168.1.10:8686
+        href: https://lidarr.palzap.dev
         description: Music library
         server: local
         container: lidarr
@@ -125,7 +125,7 @@
           key: {{HOMEPAGE_VAR_LIDARR}}
     - slskd:
         icon: slskd.svg
-        href: http://192.168.1.10:5030
+        href: https://slskd.palzap.dev
         description: Soulseek (via VPN)
         server: local
         container: slskd
@@ -133,7 +133,7 @@
 - Network & System:
     - Pi-hole:
         icon: pi-hole.svg
-        href: http://192.168.1.10:8081/admin
+        href: https://pihole.palzap.dev/admin
         description: Ad blocking & DNS
         server: local
         container: pihole
@@ -149,7 +149,7 @@
         container: unbound
     - Dockge:
         icon: dockge.svg
-        href: http://192.168.1.10:5001
+        href: https://dockge.palzap.dev
         description: Docker stacks
         server: local
         container: dockge

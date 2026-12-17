@@ -19,6 +19,7 @@ services:
       FTLCONF_webserver_port: '8081'
       FTLCONF_dns_listeningMode: 'all'
       FTLCONF_dns_upstreams: '127.0.0.1#5335'
+      FTLCONF_misc_dnsmasq_lines: 'address=/palzap.dev/192.168.1.10'
     volumes:
       - ./etc-pihole:/etc/pihole
     cap_add: [NET_ADMIN, SYS_TIME, SYS_NICE]
