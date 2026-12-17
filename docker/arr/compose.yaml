@@ -1,0 +1,187 @@
+x-common: &common
+  restart: unless-stopped
+  environment: &env
+    PUID: 1000
+    PGID: 1000
+    TZ: Europe/Lisbon
+    UMASK: "002"
+
+services:
+  sabnzbd:
+    <<: *common
+    image: lscr.io/linuxserver/sabnzbd:latest
+    container_name: sabnzbd
+    cpu_shares: 256
+    ports: ["8080:8080"]
+    volumes:
+      - ./sabnzbd:/config
+      - /mnt/storage/data/usenet:/data/usenet
+
+  qbittorrent:
+    <<: *common
+    image: lscr.io/linuxserver/qbittorrent:latest
+    container_name: qbittorrent
+    cpu_shares: 256
+    environment:
+      <<: *env
+      WEBUI_PORT: 8085
+      TORRENTING_PORT: 6881
+    ports: ["8085:8085", "6881:6881", "6881:6881/udp"]
+    volumes:
+      - ./qbittorrent:/config
+      - /mnt/storage/data:/data
+      - /mnt/storage/data/torrents/incomplete:/incomplete
+
+  unpackerr:
+    image: golift/unpackerr:latest
+    container_name: unpackerr
+    restart: unless-stopped
+    cpu_shares: 256
+    user: "1000:1000"
+    environment:
+      TZ: Europe/Lisbon
+      UN_SONARR_0_URL: http://sonarr:8989
+      UN_SONARR_0_API_KEY: ${SONARR_API_KEY}
+      UN_SONARR_0_PATHS_0: /data/torrents/tv
+      UN_RADARR_0_URL: http://radarr:7878
+      UN_RADARR_0_API_KEY: ${RADARR_API_KEY}
+      UN_RADARR_0_PATHS_0: /data/torrents/movies
+      UN_LIDARR_0_URL: http://lidarr:8686
+      UN_LIDARR_0_API_KEY: ${LIDARR_API_KEY}
+      UN_LIDARR_0_PATHS_0: /data/torrents/music
+    volumes:
+      - /mnt/storage/data:/data   # extracts next to RARs; extracted copy removed after import, RARs keep seeding
+
+  prowlarr:
+    <<: *common
+    image: lscr.io/linuxserver/prowlarr:latest
+    container_name: prowlarr
+    cpu_shares: 256
+    ports: ["9696:9696"]
+    volumes:
+      - ./prowlarr:/config
+
+  sonarr:
+    <<: *common
+    image: lscr.io/linuxserver/sonarr:latest
+    container_name: sonarr
+    environment:
+      <<: *env
+      DOCKER_MODS: linuxserver/mods:universal-package-install
+      INSTALL_PACKAGES: mkvtoolnix|jq
+    cpu_shares: 256
+    ports: ["8989:8989"]
+    volumes:
+      - ./sonarr:/config
+      - /mnt/storage/data:/data
+
+  radarr:
+    <<: *common
+    image: lscr.io/linuxserver/radarr:latest
+    container_name: radarr
+    environment:
+      <<: *env
+      DOCKER_MODS: linuxserver/mods:universal-package-install
+      INSTALL_PACKAGES: mkvtoolnix|jq
+    cpu_shares: 256
+    ports: ["7878:7878"]
+    volumes:
+      - ./radarr:/config
+      - /mnt/storage/data:/data
+
+  lidarr:
+    profiles: [music]
+    <<: *common
+    image: lscr.io/linuxserver/lidarr:latest
+    container_name: lidarr
+    cpu_shares: 256
+    environment:
+      <<: *env
+      DOCKER_MODS: linuxserver/mods:lidarr-flac2mp3
+    ports: ["8686:8686"]
+    volumes:
+      - ./lidarr:/config
+      - /mnt/storage/data:/data
+
+  bazarr:
+    <<: *common
+    image: lscr.io/linuxserver/bazarr:latest
+    container_name: bazarr
+    cpu_shares: 256
+    ports: ["6767:6767"]
+    volumes:
+      - ./bazarr:/config
+      - /mnt/storage/data/media:/data/media
+
+  seerr:
+    image: ghcr.io/seerr-team/seerr:latest
+    container_name: seerr
+    init: true
+    restart: unless-stopped
+    environment:
+      TZ: Europe/Lisbon
+    ports: ["5055:5055"]
+    volumes:
+      - ./seerr:/app/config
+
+  gluetun:
+    profiles: [music]
+    image: qmcgaw/gluetun:latest
+    container_name: gluetun
+    restart: unless-stopped
+    cap_add: [NET_ADMIN]
+    devices: ["/dev/net/tun:/dev/net/tun"]
+    environment:
+      TZ: Europe/Lisbon
+      VPN_SERVICE_PROVIDER: privado
+      OPENVPN_USER: ${PRIVADO_USER}
+      OPENVPN_PASSWORD: ${PRIVADO_PASS}
+      SERVER_COUNTRIES: Netherlands
+      FIREWALL_INPUT_PORTS: "5030"
+    ports: ["5030:5030"]
+    volumes:
+      - ./gluetun:/gluetun
+
+  slskd:
+    profiles: [music]
+    image: slskd/slskd:latest
+    container_name: slskd
+    cpu_shares: 256
+    restart: unless-stopped
+    network_mode: service:gluetun
+    depends_on:
+      gluetun:
+        condition: service_healthy
+    user: "1000:1000"
+    environment:
+      TZ: Europe/Lisbon
+    volumes:
+      - ./slskd:/app
+      - /mnt/storage/data/slskd:/data/slskd
+      - /mnt/storage/data/media/music:/music:ro
+
+  soularr:
+    profiles: [music]
+    image: mrusse08/soularr:latest
+    container_name: soularr
+    cpu_shares: 256
+    restart: unless-stopped
+    user: "1000:1000"
+    depends_on: [slskd, lidarr]
+    environment:
+      TZ: Europe/Lisbon
+      SCRIPT_INTERVAL: "600"
+    volumes:
+      - ./soularr:/data
+      - /mnt/storage/data/slskd/downloads:/downloads
+
+  recyclarr:
+    image: ghcr.io/recyclarr/recyclarr:8
+    container_name: recyclarr
+    user: 1000:1000
+    restart: unless-stopped
+    environment:
+      TZ: Europe/Lisbon
+      CRON_SCHEDULE: "@daily"
+    volumes:
+      - ./recyclarr:/config

@@ -1,0 +1,18 @@
+[main]
+frontend="esde"
+inputFolder="/home/palzap/games/roms"
+gameListFolder="/home/palzap/ES-DE/gamelists"
+mediaFolder="/home/palzap/ES-DE/downloaded_media"
+unattend="true"
+onlyMissing="true"
+videos="true"
+manuals="false"
+threads="2"
+lang="en"
+langPrios="en,pt,es"
+regionPrios="eu,wor,us,uk,ss,jp"
+excludePattern="*[BIOS]*,*(Disc *"
+verbosity="1"
+
+[screenscraper]
+userCreds="CHANGE_ME:CHANGE_ME"

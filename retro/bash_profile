@@ -1,0 +1,6 @@
+[ -f ~/.profile ] && . ~/.profile
+
+# Retro gaming: launch RetroArch on the TV console (tty1 only, not over SSH)
+if [ "$(tty)" = "/dev/tty1" ]; then
+  exec ~/.retroarch-launch.sh
+fi

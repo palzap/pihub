@@ -1,0 +1,31 @@
+title: pihub
+theme: dark
+color: slate
+headerStyle: clean
+statusStyle: dot
+hideVersion: true
+hideErrors: true
+useEqualHeights: true
+fiveColumns: false
+layout:
+  Media:
+    icon: mdi-play-circle-outline
+    style: row
+    columns: 3
+  Home & Gaming:
+    icon: mdi-home-automation
+    style: row
+    columns: 3
+  Media Automation:
+    icon: mdi-download-network-outline
+    style: row
+    columns: 4
+  Network & System:
+    icon: mdi-server-network
+    style: row
+    columns: 4
+  Background Workers:
+    icon: mdi-cog-outline
+    style: row
+    columns: 4
+    initiallyCollapsed: true

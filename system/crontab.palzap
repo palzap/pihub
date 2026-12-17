@@ -1,0 +1,2 @@
+*/10 * * * * $HOME/bin/retro-update >> $HOME/.cache/retro-update.log 2>&1
+30 4 * * * [ ! -e /mnt/storage/data/.TEMP-ON-SSD ] && mountpoint -q /mnt/storage && mkdir -p /mnt/storage/backups/retro-saves && rsync -a $HOME/games/saves $HOME/games/states /mnt/storage/backups/retro-saves/ >/dev/null 2>&1

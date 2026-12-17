@@ -1,0 +1,46 @@
+#!/bin/bash
+# Converts disc games (cue/bin, gdi) in psx/ and dreamcast/ into single CHD files.
+# Originals are moved to /home/palzap/games/originals/<system>/. Runs from cron.
+G=/home/palzap/games
+renice -n 19 $$ >/dev/null; ionice -c3 -p $$ 2>/dev/null
+exec 9>/tmp/rom2chd.lock; flock -n 9 || exit 0
+shopt -s nullglob
+for sys in psx dreamcast; do
+  R=$G/roms/$sys; O=$G/originals/$sys; mkdir -p "$O"
+  for d in "$R"/*/; do
+    d=${d%/}; base=$(basename "$d")
+    case "$base" in *.m3u|.*) continue;; esac
+    # skip folders still being copied
+    [ -n "$(find "$d" -type f -mmin -2 | head -1)" ] && continue
+    mapfile -t srcs < <(find "$d" -type f \( -iname '*.gdi' -o -iname '*.cue' \) ! -iname '*.uibak' | sort)
+    if [ ${#srcs[@]} -eq 0 ]; then continue; fi
+    # prefer .gdi over .cue when both exist for the same disc
+    gd=(); for s in "${srcs[@]}"; do [[ ${s,,} == *.gdi ]] && gd+=("$s"); done; [ ${#gd[@]} -gt 0 ] && srcs=("${gd[@]}")
+    ok=1; chds=()
+    if [ ${#srcs[@]} -eq 1 ]; then
+      name=$(basename "${srcs[0]}"); name=${name%.*}
+      [ ${#base} -gt ${#name} ] || [[ $name == *Copy* ]] && name=$base
+      out="$R/$name.chd"
+      [ -e "$out" ] || chdman createcd -i "${srcs[0]}" -o "$out" >/dev/null 2>&1 || { rm -f "$out"; ok=0; }
+      sbi=$(find "$d" -iname '*.sbi' | head -1); [ $ok = 1 ] && [ -n "$sbi" ] && cp "$sbi" "$R/$name.sbi"
+    else
+      # multi-disc: folder "Game.m3u" containing Game.m3u + discs (ES-DE shows it as one game)
+      game=$(echo "$base" | sed -E 's/ *\((Disc|CD) *[0-9]+\)//I'); M="$R/$game.m3u"; mkdir -p "$M"; : > "$M/$game.m3u.tmp"
+      for s in "${srcs[@]}"; do
+        n=$(basename "$s"); n=${n%.*}; out="$M/$n.chd"
+        [ -e "$out" ] || chdman createcd -i "$s" -o "$out" >/dev/null 2>&1 || { rm -f "$out"; ok=0; break; }
+        sbi="${s%.*}.sbi"; [ -f "$sbi" ] && cp "$sbi" "$M/$n.sbi"
+        echo "$n.chd" >> "$M/$game.m3u.tmp"
+      done
+      [ $ok = 1 ] && mv "$M/$game.m3u.tmp" "$M/$game.m3u"
+    fi
+    if [ $ok = 1 ]; then mv "$d" "$O/" && echo "$(date '+%F %T') converted $sys/$base"
+    else echo "$(date '+%F %T') FAILED $sys/$base"; fi
+  done
+  # group loose "(Disc N)" CHDs (from one-folder-per-disc downloads) into "Game.m3u" folders
+  for f in "$R"/*\(Disc\ [0-9]*\)*.chd; do
+    n=$(basename "$f" .chd); game=$(echo "$n" | sed -E 's/ *\(Disc *[0-9]+\)//I'); M="$R/$game.m3u"
+    mkdir -p "$M" && mv "$f" "$M/" && { [ -f "$R/$n.sbi" ] && mv "$R/$n.sbi" "$M/"; true; }
+    (cd "$M" && ls *.chd | sort -V > "$game.m3u") && echo "$(date '+%F %T') grouped $sys/$n into $game.m3u"
+  done
+done

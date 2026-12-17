@@ -1,0 +1,17 @@
+services:
+  homepage:
+    image: ghcr.io/gethomepage/homepage:latest
+    container_name: homepage
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - 3000:3000
+    environment:
+      HOMEPAGE_ALLOWED_HOSTS: 192.168.1.10:3000,pihub:3000,pihub.local:3000,100.64.109.88:3000
+      PUID: 1000
+      PGID: 985
+      TZ: Europe/Lisbon
+    volumes:
+      - ./config:/app/config
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - /mnt/storage:/mnt/storage:ro,rslave

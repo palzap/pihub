@@ -1,0 +1,15 @@
+services:
+  navidrome:
+    image: deluan/navidrome:latest
+    container_name: navidrome
+    user: 1000:1000
+    ports: ["4533:4533"]
+    environment:
+      TZ: Europe/Lisbon
+      ND_SCANSCHEDULE: 1h
+      ND_LOGLEVEL: info
+      ND_ENABLESHARING: "true"
+    volumes:
+      - ./data:/data
+      - /mnt/storage/data/media/music:/music:ro
+    restart: unless-stopped

@@ -1,0 +1,5 @@
+reicast_internal_resolution = "640x480"
+reicast_anisotropic_filtering = "off"
+reicast_texupscale = "off"
+reicast_enable_rttb = "disabled"
+reicast_alpha_sorting = "per-strip (fast, least accurate)"

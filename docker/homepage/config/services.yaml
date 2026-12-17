@@ -1,0 +1,175 @@
+- Media:
+    - Jellyfin:
+        icon: jellyfin.svg
+        href: http://192.168.1.10:8096
+        description: Movies, TV & music
+        server: local
+        container: jellyfin
+    - Seerr:
+        icon: jellyseerr.svg
+        href: http://192.168.1.10:5055
+        description: Request movies & shows
+        server: local
+        container: seerr
+        widget:
+          type: seerr
+          url: http://192.168.1.10:5055
+          key: {{HOMEPAGE_VAR_SEERR}}
+    - Navidrome:
+        icon: navidrome.svg
+        href: http://192.168.1.10:4533
+        description: Music streaming
+        server: local
+        container: navidrome
+
+- Home & Gaming:
+    - Home Assistant:
+        icon: home-assistant.svg
+        href: http://192.168.1.10:8123
+        description: Smart home & climate
+        server: local
+        container: homeassistant
+    - Retro Console:
+        icon: mdi-gamepad-variant
+        description: ES-DE on the TV
+        widget:
+          type: iframe
+          name: retroconsole
+          src: http://192.168.1.10:8099/mini
+          classes: h-12
+          allowScrolling: "no"
+    - PS5Upload:
+        icon: mdi-sony-playstation
+        href: http://192.168.1.10:19113
+        description: PS5 package transfers
+        server: local
+        container: ps5upload
+
+- Media Automation:
+    - Sonarr:
+        icon: sonarr.svg
+        href: http://192.168.1.10:8989
+        description: TV series
+        server: local
+        container: sonarr
+        widget:
+          type: sonarr
+          url: http://192.168.1.10:8989
+          key: {{HOMEPAGE_VAR_SONARR}}
+    - Radarr:
+        icon: radarr.svg
+        href: http://192.168.1.10:7878
+        description: Movies
+        server: local
+        container: radarr
+        widget:
+          type: radarr
+          url: http://192.168.1.10:7878
+          key: {{HOMEPAGE_VAR_RADARR}}
+    - Bazarr:
+        icon: bazarr.svg
+        href: http://192.168.1.10:6767
+        description: Subtitles (PT / EN)
+        server: local
+        container: bazarr
+        widget:
+          type: bazarr
+          url: http://192.168.1.10:6767
+          key: {{HOMEPAGE_VAR_BAZARR}}
+    - Prowlarr:
+        icon: prowlarr.svg
+        href: http://192.168.1.10:9696
+        description: Indexers
+        server: local
+        container: prowlarr
+        widget:
+          type: prowlarr
+          url: http://192.168.1.10:9696
+          key: {{HOMEPAGE_VAR_PROWLARR}}
+    - SABnzbd:
+        icon: sabnzbd.svg
+        href: http://192.168.1.10:8080
+        description: Usenet downloader
+        server: local
+        container: sabnzbd
+        widget:
+          type: sabnzbd
+          url: http://192.168.1.10:8080
+          key: {{HOMEPAGE_VAR_SABNZBD}}
+    - qBittorrent:
+        icon: qbittorrent.svg
+        href: http://192.168.1.10:8085
+        description: Torrents & PS5 seeding
+        server: local
+        container: qbittorrent
+        widget:
+          type: qbittorrent
+          url: http://192.168.1.10:8085
+          username: palzap
+          password: {{HOMEPAGE_VAR_QBITTORRENT}}
+    - Lidarr:
+        icon: lidarr.svg
+        href: http://192.168.1.10:8686
+        description: Music library
+        server: local
+        container: lidarr
+        widget:
+          type: lidarr
+          url: http://192.168.1.10:8686
+          key: {{HOMEPAGE_VAR_LIDARR}}
+    - slskd:
+        icon: slskd.svg
+        href: http://192.168.1.10:5030
+        description: Soulseek (via VPN)
+        server: local
+        container: slskd
+
+- Network & System:
+    - Pi-hole:
+        icon: pi-hole.svg
+        href: http://192.168.1.10:8081/admin
+        description: Ad blocking & DNS
+        server: local
+        container: pihole
+        widget:
+          type: pihole
+          url: http://192.168.1.10:8081
+          version: 6
+          key: {{HOMEPAGE_VAR_PIHOLE}}
+    - Unbound:
+        icon: mdi-dns
+        description: Local recursive DNS (DNSSEC)
+        server: local
+        container: unbound
+    - Dockge:
+        icon: dockge.svg
+        href: http://192.168.1.10:5001
+        description: Docker stacks
+        server: local
+        container: dockge
+    - Tailscale:
+        icon: tailscale.svg
+        href: https://login.tailscale.com/admin/machines
+        description: Remote access tailnet
+
+- Background Workers:
+    - Recyclarr:
+        icon: recyclarr.png
+        description: Daily TRaSH quality sync
+        server: local
+        container: recyclarr
+    - Unpackerr:
+        icon: unpackerr.png
+        description: RAR torrent extractor
+        server: local
+        container: unpackerr
+    - Soularr:
+        icon: mdi-music-box-multiple
+        description: Lidarr → Soulseek bridge
+        server: local
+        container: soularr
+    - Gluetun:
+        icon: gluetun.svg
+        description: PrivadoVPN tunnel
+        server: local
+        container: gluetun

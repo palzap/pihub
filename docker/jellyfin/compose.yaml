@@ -1,0 +1,13 @@
+services:
+  jellyfin:
+    image: jellyfin/jellyfin:latest
+    container_name: jellyfin
+    network_mode: host
+    user: 1000:1000
+    volumes:
+      - ./config:/config
+      - ./cache:/cache
+      - /mnt/storage/data/media:/data/media:ro
+    environment:
+      - TZ=Europe/Lisbon
+    restart: unless-stopped

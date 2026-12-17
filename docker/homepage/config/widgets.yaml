@@ -1,0 +1,18 @@
+- greeting:
+    text_size: xl
+    text: pihub
+- resources:
+    cpu: true
+    memory: true
+    disk: /
+    cputemp: true
+    tempmin: 30
+    tempmax: 85
+    units: metric
+    uptime: true
+- datetime:
+    text_size: sm
+    format:
+      dateStyle: medium
+      timeStyle: short
+      hourCycle: h23

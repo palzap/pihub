@@ -1,0 +1,63 @@
+- id: ac_left_on_when_away
+  alias: AC left on when nobody is home
+  description: Alerts your phone with a 1-tap Turn Off button if any AC is still running 2 minutes after everyone leaves home.
+  mode: restart
+  triggers:
+    - trigger: numeric_state
+      entity_id: zone.home
+      below: 1
+      for: "00:02:00"
+  conditions:
+    - condition: template
+      value_template: >-
+        {% set acs = [
+          "climate.sala_ac_sala",
+          "climate.escritorio_ac_escritorio",
+          "climate.quarto_principal_ac_quarto_principal",
+          "climate.quarto_1_ac_quarto_1",
+          "climate.quarto_2_ac_quarto_2"
+        ] %}
+        {{ acs | select("is_state", ["heat", "cool", "heat_cool", "auto", "dry", "fan_only"]) | list | count > 0 }}
+  actions:
+    - variables:
+        all_acs:
+          - climate.sala_ac_sala
+          - climate.escritorio_ac_escritorio
+          - climate.quarto_principal_ac_quarto_principal
+          - climate.quarto_1_ac_quarto_1
+          - climate.quarto_2_ac_quarto_2
+        acs_on: >-
+          {{ all_acs | select("is_state", ["heat", "cool", "heat_cool", "auto", "dry", "fan_only"]) | list }}
+        ac_names: >-
+          {{ acs_on | map("state_attr", "friendly_name") | join(", ") }}
+    - action: notify.mobile_app_pedro_s_phone
+      data:
+        title: AC left on
+        message: >-
+          Nobody is home and {{ ac_names }} {{ "is" if acs_on | count == 1 else "are" }} still running.
+        data:
+          tag: ac-left-on
+          actions:
+            - action: TURN_OFF_ALL_ACS
+              title: Turn off all ACs
+    - wait_for_trigger:
+        - trigger: event
+          event_type: mobile_app_notification_action
+          event_data:
+            action: TURN_OFF_ALL_ACS
+      timeout: "00:30:00"
+      continue_on_timeout: false
+    - action: climate.turn_off
+      target:
+        entity_id:
+          - climate.sala_ac_sala
+          - climate.escritorio_ac_escritorio
+          - climate.quarto_principal_ac_quarto_principal
+          - climate.quarto_1_ac_quarto_1
+          - climate.quarto_2_ac_quarto_2
+    - action: notify.mobile_app_pedro_s_phone
+      data:
+        title: ACs turned off
+        message: "Turned off: {{ ac_names }}."
+        data:
+          tag: ac-left-on

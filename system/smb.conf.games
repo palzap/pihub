@@ -1,0 +1,13 @@
+[games]
+   path = /home/palzap/games
+   browseable = yes
+   read only = no
+   valid users = palzap
+   force user = palzap
+   create mask = 0664
+   directory mask = 0775
+   vfs objects = fruit streams_xattr
+   fruit:metadata = stream
+   fruit:veto_appledouble = no
+   fruit:wipe_intentionally_left_blank_rfork = yes
+   fruit:delete_empty_adfiles = yes

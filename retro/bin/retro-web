@@ -1,0 +1,94 @@
+#!/usr/bin/env python3
+# Tiny web control for the TV console (port 8099): status JSON + sleek inline Homepage widget.
+import os, json, subprocess
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+SLEEP, NOW = "/tmp/retro-sleep", "/tmp/retro-sleep-now"
+
+def state():
+    if subprocess.run(["pgrep", "-x", "retroarch"], capture_output=True).returncode == 0: return "Playing"
+    if subprocess.run(["pgrep", "-f", "^/home/palzap/Applications/ES-DE"], capture_output=True).returncode == 0: return "On"
+    return "Off"
+
+PAGE = """<!doctype html><meta name=viewport content="width=device-width,initial-scale=1">
+<title>Retro console</title><style>body{font-family:system-ui,sans-serif;background:#090d16;color:#e2e8f0;text-align:center;padding:2em}
+button{font-size:1.1em;padding:.6em 1.4em;margin:.5em;border:1px solid rgba(148,163,184,.2);border-radius:10px;cursor:pointer;color:#fff}
+.off{background:rgba(239,68,68,.25);border-color:rgba(239,68,68,.5)}.on{background:rgba(16,185,129,.25);border-color:rgba(16,185,129,.5)}</style>
+<h1>Retro Console</h1><p>Status: <b>%s</b></p>
+<form method=post action=/off style=display:inline><button class=off>Turn off</button></form>
+<form method=post action=/on style=display:inline><button class=on>Turn on</button></form>
+<p style=color:#94a3b8>Turn on starts ES-DE on the TV. The controller reconnects with the PS button.</p>"""
+
+MINI = """<!doctype html><meta charset=utf-8><style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:transparent;color:#e2e8f0;font:500 12px/1 system-ui,-apple-system,sans-serif;overflow:hidden}
+.w{display:flex;align-items:center;justify-content:space-between;height:100%;padding:0 12px;gap:10px;border-top:1px solid rgba(255,255,255,.055)}
+.s{display:flex;align-items:center;gap:8px;color:#cbd5e1}
+.dot{width:8px;height:8px;border-radius:50%;background:#64748b;box-shadow:0 0 8px transparent;transition:all .2s}
+.dot.on{background:#10b981;box-shadow:0 0 8px rgba(16,185,129,.7)}
+.dot.playing{background:#38bdf8;box-shadow:0 0 8px rgba(56,189,248,.8)}
+b{color:#f8fafc;font-weight:600}
+button{padding:5px 12px;border-radius:7px;cursor:pointer;font:600 12px/1 system-ui,sans-serif;transition:all .15s;border:1px solid transparent}
+button:disabled{opacity:.55;cursor:wait}
+.btn-on{background:rgba(16,185,129,.18);color:#6ee7b7;border-color:rgba(16,185,129,.4)}
+.btn-on:hover:not(:disabled){background:rgba(16,185,129,.32)}
+.btn-off{background:rgba(239,68,68,.18);color:#fca5a5;border-color:rgba(239,68,68,.4)}
+.btn-off:hover:not(:disabled){background:rgba(239,68,68,.32)}
+</style>
+<div class=w>
+  <span class=s><span id=d class=dot></span><b id=t>…</b></span>
+  <button id=b onclick="act()">…</button>
+</div>
+<script>
+let cur="Off", busy=false;
+function render(st){
+  cur=st;
+  const d=document.getElementById("d"), t=document.getElementById("t"), b=document.getElementById("b");
+  d.className="dot"+(st==="On"?" on":st==="Playing"?" playing":"");
+  t.textContent=st;
+  if(!busy){
+    b.disabled=false;
+    if(st==="Off"){ b.textContent="Turn on"; b.className="btn-on"; }
+    else { b.textContent="Turn off"; b.className="btn-off"; }
+  }
+}
+async function poll(){
+  try{ const r=await fetch("/status",{cache:"no-store"}); const j=await r.json(); render(j.state); }catch(e){}
+}
+async function act(){
+  busy=true;
+  const target = cur==="Off" ? "on" : "off";
+  const b=document.getElementById("b");
+  b.disabled=true; b.textContent = target==="on" ? "Starting…" : "Stopping…";
+  try{ await fetch("/mini/"+target,{method:"POST"}); }catch(e){}
+  setTimeout(()=>{ busy=false; poll(); }, 3500);
+}
+poll();
+setInterval(poll, 5000);
+</script>"""
+
+class H(BaseHTTPRequestHandler):
+    def send(self, code, body, ctype="text/html", extra=()):
+        self.send_response(code); self.send_header("Content-Type", ctype)
+        self.send_header("Cache-Control", "no-store")
+        for k, v in extra: self.send_header(k, v)
+        self.end_headers(); self.wfile.write(body.encode())
+    def do_GET(self):
+        if self.path.startswith("/status"): self.send(200, json.dumps({"state": state()}), "application/json")
+        elif self.path.startswith("/toggle"):
+            if state() == "Off":
+                if os.path.exists(SLEEP): os.remove(SLEEP)
+            else: open(NOW, "w").close()
+            ref = self.headers.get("Referer", "")
+            self.send(303, "", extra=[("Location", ref if ":3000" in ref else "http://192.168.1.10:3000/")])
+        elif self.path.startswith("/mini"): self.send(200, MINI)
+        else: self.send(200, PAGE % state())
+    def do_POST(self):
+        if self.path.endswith("/off"): open(NOW, "w").close()
+        elif self.path.endswith("/on"):
+            if os.path.exists(SLEEP): os.remove(SLEEP)
+        if self.path.startswith("/mini"):
+            self.send(200, json.dumps({"ok": True, "state": state()}), "application/json")
+        else: self.send(303, "", extra=[("Location", "/")])
+    def log_message(self, *a): pass
+
+ThreadingHTTPServer(("0.0.0.0", 8099), H).serve_forever()

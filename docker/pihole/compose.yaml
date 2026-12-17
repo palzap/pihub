@@ -1,0 +1,25 @@
+services:
+  unbound:
+    image: klutchell/unbound:latest
+    container_name: unbound
+    ports:
+      - 127.0.0.1:5335:53/udp
+      - 127.0.0.1:5335:53/tcp
+    restart: unless-stopped
+
+  pihole:
+    image: pihole/pihole:latest
+    container_name: pihole
+    network_mode: host
+    depends_on:
+      - unbound
+    environment:
+      TZ: Europe/Lisbon
+      FTLCONF_webserver_api_password: ${PIHOLE_WEBPASSWORD}
+      FTLCONF_webserver_port: '8081'
+      FTLCONF_dns_listeningMode: 'all'
+      FTLCONF_dns_upstreams: '127.0.0.1#5335'
+    volumes:
+      - ./etc-pihole:/etc/pihole
+    cap_add: [NET_ADMIN, SYS_TIME, SYS_NICE]
+    restart: unless-stopped

@@ -1,0 +1,3 @@
+desmume_cpu_mode = "jit"
+desmume_internal_resolution = "256x192"
+desmume_frameskip = "0"

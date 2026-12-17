@@ -1,0 +1,12 @@
+[Unit]
+Description=Retro console web control (port 8099)
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 %h/bin/retro-web
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=default.target

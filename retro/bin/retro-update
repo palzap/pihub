@@ -1,0 +1,22 @@
+#!/bin/bash
+# Runs from cron: convert new disc games to CHD, scrape new games (Skyscraper/ScreenScraper),
+# rebuild ES-DE gamelists and restart ES-DE so they show up (never while a game is running).
+renice -n 19 $$ >/dev/null; ionice -c3 -p $$ 2>/dev/null
+exec 8>/tmp/retro-update.lock; flock -n 8 || exit 0
+ROMS=/home/palzap/games/roms; STATE=~/.cache/retro-update.state; mkdir -p ~/.cache
+[ -d "$ROMS" ] || exit 0
+~/bin/rom2chd
+# skip while files are still being copied
+[ -n "$(find "$ROMS" -type f -mmin -2 | head -1)" ] && exit 0
+NEW=$(find "$ROMS" -type f ! -name '*.txt' -printf '%P %s\n' | sort | md5sum)
+[ "$NEW" = "$(cat $STATE 2>/dev/null)" ] && exit 0
+systems=$(for d in "$ROMS"/*/; do s=$(basename "$d"); [ -n "$(find "$d" -type f ! -name '*.txt' | head -1)" ] && echo $s; done)
+for s in $systems; do ~/bin/Skyscraper -p $s -s screenscraper >/dev/null 2>&1; done
+pgrep -x retroarch >/dev/null && exit 0   # finish next run, don't interrupt a game
+touch /tmp/retro-hold
+pkill -TERM -f Applications/ES-DE.AppImage; for i in $(seq 15); do pgrep -f Applications/ES-DE.AppImage >/dev/null || break; sleep 1; done
+for s in $systems; do ~/bin/Skyscraper -p $s >/dev/null 2>&1; done
+python3 ~/bin/esde-fixup.py $systems
+rm -f /tmp/retro-hold
+echo "$NEW" > $STATE
+echo "$(date '+%F %T') updated gamelists: $systems"

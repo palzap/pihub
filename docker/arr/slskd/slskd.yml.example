@@ -1,0 +1,28 @@
+remote_configuration: true
+directories:
+  incomplete: /data/slskd/incomplete
+  downloads: /data/slskd/downloads
+shares:
+  directories:
+    - /music
+transfers:
+  upload:
+    slots: 2
+    speed_limit: 500
+  download:
+    slots: 50
+web:
+  authentication:
+    username: admin
+    password: CHANGE_ME
+    api_keys:
+      soularr:
+        key: CHANGE_ME
+        role: readwrite
+        cidr: 0.0.0.0/0,::/0
+soulseek:
+  username: pihub9582f1
+  password: CHANGE_ME
+  description: |
+    Music lover. Sharing what I have.
+  listen_port: 50300

@@ -1,0 +1,54 @@
+#!/usr/bin/env python3
+# Idle watchdog for the TV launcher: after IDLE_MIN minutes without controller/keyboard input,
+# closes RetroArch (auto-savestate) and ES-DE, and creates SLEEP. Any input removes SLEEP.
+# Creating /tmp/retro-sleep-now (e.g. from retro-web) puts it to sleep immediately.
+import os, glob, select, time, subprocess
+IDLE_MIN = int(os.environ.get("RETRO_IDLE_MIN", "30"))
+SLEEP, NOW, LOG = "/tmp/retro-sleep", "/tmp/retro-sleep-now", "/tmp/retro-idle.log"
+IGNORE = ("Motion Sensors", "HDMI Jack", "vc4-hdmi")
+devs, last = {}, time.time()
+
+def name(path):
+    try: return open(f"/sys/class/input/{os.path.basename(path)}/device/name").read().strip()
+    except OSError: return ""
+
+def log(msg):
+    with open(LOG, "a") as f: f.write(time.strftime("%F %T ") + msg + "\n")
+
+def rescan():
+    for p in glob.glob("/dev/input/event*"):
+        if p in devs or any(x in name(p) for x in IGNORE): continue
+        try: devs[p] = os.open(p, os.O_RDONLY | os.O_NONBLOCK)
+        except OSError: pass
+
+def sh(*a): subprocess.run(a, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+def sleep_now(reason):
+    log("sleep: " + reason)
+    open(SLEEP, "w").close()
+    sh("pkill", "-TERM", "-x", "retroarch"); time.sleep(5)
+    sh("pkill", "-TERM", "-f", "Applications/ES-DE.AppImage"); time.sleep(3)
+    sh("pkill", "-TERM", "-x", "cage")
+    for mac in subprocess.run(["bluetoothctl", "devices", "Connected"], capture_output=True, text=True).stdout.split("\n"):
+        if mac.startswith("Device "): sh("bluetoothctl", "disconnect", mac.split()[1])
+
+log(f"start (idle {IDLE_MIN} min)")
+while True:
+    rescan()
+    r, _, _ = select.select(list(devs.values()), [], [], 5)
+    for fd in r:
+        try:
+            if os.read(fd, 4096):
+                dev = next((p for p, f in devs.items() if f == fd), "?")
+                if time.time() - last > 300: log(f"input after {int((time.time()-last)/60)} min idle: {name(dev)}")
+                last = time.time()
+                if os.path.exists(SLEEP): os.remove(SLEEP); log("wake: " + name(dev))
+        except OSError:
+            for p, f in list(devs.items()):
+                if f == fd: os.close(f); del devs[p]
+    if os.path.exists(NOW):
+        os.remove(NOW)
+        if not os.path.exists(SLEEP): sleep_now("requested")
+        last = time.time()
+    elif not os.path.exists(SLEEP) and time.time() - last > IDLE_MIN * 60:
+        sleep_now(f"idle {IDLE_MIN} min")

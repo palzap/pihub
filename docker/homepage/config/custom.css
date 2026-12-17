@@ -1,0 +1,233 @@
+/* ==========================================================================
+   pihub — Restrained Operate-mode design system (impeccable craft pass)
+   ========================================================================== */
+:root {
+  --bg-canvas: #0c0f14;
+  --bg-surface: #131720;
+  --bg-surface-hover: #191f2b;
+  --border-subtle: rgba(255, 255, 255, 0.065);
+  --border-hover: rgba(255, 255, 255, 0.15);
+  --border-divider: rgba(255, 255, 255, 0.055);
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --accent-focus: #38bdf8;
+  --radius-bar: 12px;
+  --radius-card: 10px;
+  --ease-ui: 160ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+html, body, #page_wrapper {
+  background: var(--bg-canvas) !important;
+  color: var(--text-primary) !important;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+#inner_wrapper {
+  padding-top: 16px !important;
+  padding-bottom: 32px !important;
+}
+
+/* --- Unified top telemetry bar ------------------------------------------- */
+#widgets-wrap {
+  background: var(--bg-surface) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: var(--radius-bar) !important;
+  padding: 8px 18px !important;
+  margin: 0 0 24px 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
+}
+
+#widgets-wrap .widget-container {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+/* Wordmark with subtle online dot */
+.information-widget-greeting span {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 8px;
+  margin-right: 0 !important;
+  padding-right: 16px;
+  border-right: 1px solid var(--border-divider);
+  font-size: 0.95rem !important;
+  font-weight: 650 !important;
+  letter-spacing: -0.015em !important;
+  color: var(--text-primary) !important;
+}
+
+.information-widget-greeting span::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2);
+}
+
+/* Telemetry items: optically centered, compact, tabular */
+.information-widget-resource {
+  margin-right: 0 !important;
+  padding: 3px 12px !important;
+  align-items: center !important;
+  font-variant-numeric: tabular-nums;
+}
+
+.information-widget-resource + .information-widget-resource {
+  border-left: 1px solid var(--border-divider);
+}
+
+.information-widget-resource .resource-icon {
+  width: 15px !important;
+  height: 15px !important;
+  color: var(--text-muted) !important;
+  flex-shrink: 0;
+}
+
+.information-widget-resource > div {
+  margin-left: 8px !important;
+  min-width: 76px !important;
+}
+
+.information-widget-resource .resource-value {
+  color: var(--text-primary) !important;
+  font-weight: 600 !important;
+  font-size: 0.75rem !important;
+  padding-left: 0 !important;
+}
+
+.information-widget-resource .text-xs > div:last-child {
+  color: var(--text-muted) !important;
+  font-weight: 500 !important;
+  font-size: 0.68rem !important;
+  letter-spacing: 0.03em;
+  padding-right: 0 !important;
+}
+
+.information-widget-resource .resource-usage {
+  margin-top: 4px !important;
+  height: 3px !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  border-radius: 999px !important;
+}
+
+.information-widget-resource .resource-usage > div {
+  height: 3px !important;
+  background: rgba(148, 163, 184, 0.7) !important;
+  border-radius: 999px !important;
+}
+
+/* Uptime: no fake progress bar, tighter width, optically centered */
+.information-widget-resource:last-child > div {
+  min-width: 62px !important;
+}
+.information-widget-resource:last-child .resource-usage {
+  display: none !important;
+}
+
+/* Clock on the right */
+.information-widget-datetime span {
+  font-size: 0.78rem !important;
+  font-weight: 500 !important;
+  color: var(--text-secondary) !important;
+  font-variant-numeric: tabular-nums;
+  padding-left: 16px;
+  border-left: 1px solid var(--border-divider);
+  white-space: nowrap;
+}
+
+/* --- Section rhythm: more space above headings than below ---------------- */
+.services-group {
+  margin-top: 22px !important;
+}
+
+.services-group:first-child {
+  margin-top: 0 !important;
+}
+
+.service-group-name {
+  font-size: 0.72rem !important;
+  font-weight: 600 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.08em !important;
+  color: var(--text-secondary) !important;
+  margin-bottom: 10px !important;
+}
+
+/* --- Service cards: single flat surface, zero nested-card clutter -------- */
+.service-card {
+  position: relative !important;
+  background: var(--bg-surface) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: var(--radius-card) !important;
+  box-shadow: none !important;
+  transition: background-color var(--ease-ui), border-color var(--ease-ui) !important;
+}
+
+.service-card:has(.service-title > a) {
+  cursor: pointer;
+}
+
+.service-card:has(.service-title > a):hover {
+  background: var(--bg-surface-hover) !important;
+  border-color: var(--border-hover) !important;
+}
+
+.service-card:has(a:focus-visible) {
+  outline: 2px solid var(--accent-focus);
+  outline-offset: 2px;
+}
+
+.service-title-text {
+  color: var(--text-primary) !important;
+  font-weight: 600 !important;
+  font-size: 0.9rem !important;
+}
+
+.service-description {
+  color: var(--text-secondary) !important;
+  font-size: 0.76rem !important;
+}
+
+/* Full-card stretched link (only on cards with href) */
+.service-card .service-title > a:last-of-type {
+  outline: none !important;
+}
+.service-card .service-title > a:last-of-type::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+}
+
+/* Seamless widget metrics row — no nested card boxes */
+.service-block {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  font-variant-numeric: tabular-nums;
+}
+
+.service-card .flex.flex-row.text-center {
+  border-top: 1px solid var(--border-divider);
+  margin-top: 2px;
+  padding-top: 4px;
+}
+
+/* Quiet footer */
+#footer {
+  opacity: 0.45;
+  transition: opacity var(--ease-ui);
+}
+#footer:hover {
+  opacity: 0.9;
+}

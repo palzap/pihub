@@ -1,0 +1,6 @@
+ppsspp_internal_resolution = "960x544"
+ppsspp_cpu_core = "JIT"
+ppsspp_fast_memory = "enabled"
+ppsspp_texture_scaling_level = "disabled"
+ppsspp_texture_anisotropic_filtering = "disabled"
+ppsspp_mulitsample_level = "Disabled"
