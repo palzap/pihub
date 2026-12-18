@@ -1,0 +1,6 @@
+[ps5]
+   path = /mnt/storage/data/torrents/ps5
+   browseable = yes
+   read only = yes
+   valid users = palzap
+   force user = palzap

@@ -48,6 +48,7 @@ ssh -o BatchMode=yes "$HOST" 'cat /etc/fstab' > "$REPO/system/fstab"
 ssh -o BatchMode=yes "$HOST" 'cat /etc/systemd/system/getty@tty1.service.d/autologin.conf' > "$REPO/system/getty-tty1-autologin.conf"
 ssh -o BatchMode=yes "$HOST" 'cat /boot/firmware/cmdline.txt' > "$REPO/system/cmdline.txt"
 ssh -o BatchMode=yes "$HOST" 'grep -A15 "^\[games\]" /etc/samba/smb.conf' > "$REPO/system/smb.conf.games"
+ssh -o BatchMode=yes "$HOST" 'grep -A8 "^\[ps5\]" /etc/samba/smb.conf' > "$REPO/system/smb.conf.ps5"
 
 # Regenerate redacted templates
 ssh -o BatchMode=yes "$HOST" 'sed -E "s/^([^#=]+)=.*/\1=CHANGE_ME/" ~/docker/pihole/.env' > "$REPO/docker/pihole/.env.example"

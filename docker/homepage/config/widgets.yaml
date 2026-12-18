@@ -4,7 +4,9 @@
 - resources:
     cpu: true
     memory: true
-    disk: /
+    disk:
+      - /
+      - /mnt/storage
     cputemp: true
     tempmin: 30
     tempmax: 85

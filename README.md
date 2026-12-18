@@ -10,7 +10,7 @@ Infrastructure-as-code snapshot of **`pihub`** (`192.168.1.10`, Tailscale `100.6
 
 ### Storage Split
 * **240 GB SSD (`/`):** OS, Docker stacks/configs/databases (`~/docker`), and the curated **Retro Console** library (`~/games`, shared via `smb://pihub.local/games`).
-* **4 TB WD Red Plus CMR (`/mnt/storage` — incoming):** Movies, TV, Music, Usenet/Torrent downloads & seeding, PS5 packages (`/mnt/storage/data/torrents/ps5`), and nightly retro save backups (`/mnt/storage/backups/retro-saves`). *(Currently bind-mounted from `~/storage-temp` with `arr` paused until the new CMR drive arrives.)*
+* **4 TB WD Red Plus CMR (`/mnt/storage`, `LABEL=storage`, `WDC WD40EFZZ`):** Mounted via `/etc/fstab` over USB 3.0 UAS — stores Movies, TV, Music, Usenet/Torrent downloads & seeding, PS5 packages (`/mnt/storage/data/torrents/ps5`, shared read-only via `smb://pihub.local/ps5`), and nightly retro save backups (`/mnt/storage/backups/retro-saves`).
 
 ### Docker Stacks (`docker/`)
 | Stack | Services | Ports / Notes |
