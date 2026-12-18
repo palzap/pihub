@@ -30,7 +30,6 @@ services:
     volumes:
       - ./qbittorrent:/config
       - /mnt/storage/data:/data
-      - /mnt/storage/data/torrents/incomplete:/incomplete
 
   unpackerr:
     image: golift/unpackerr:latest
