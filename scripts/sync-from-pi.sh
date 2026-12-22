@@ -45,6 +45,7 @@ ssh -o BatchMode=yes "$HOST" 'cd ~/.config/retroarch/config && find . -maxdepth 
 
 ssh -o BatchMode=yes "$HOST" 'crontab -l' > "$REPO/system/crontab.palzap"
 ssh -o BatchMode=yes "$HOST" 'cat /etc/fstab' > "$REPO/system/fstab"
+ssh -o BatchMode=yes "$HOST" 'cat /etc/smartd.conf' > "$REPO/system/smartd.conf"
 ssh -o BatchMode=yes "$HOST" 'cat /etc/systemd/system/getty@tty1.service.d/autologin.conf' > "$REPO/system/getty-tty1-autologin.conf"
 ssh -o BatchMode=yes "$HOST" 'cat /boot/firmware/cmdline.txt' > "$REPO/system/cmdline.txt"
 ssh -o BatchMode=yes "$HOST" 'grep -A15 "^\[games\]" /etc/samba/smb.conf' > "$REPO/system/smb.conf.games"
