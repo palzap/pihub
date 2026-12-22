@@ -1,6 +1,6 @@
 # pihub — Raspberry Pi 5 (16 GB) Home Server & Retro Console
 
-Infrastructure-as-code snapshot of **`pihub`** (`192.168.1.10`, Tailscale `100.64.109.88`), running **Debian 13 (Trixie) 64-bit** on a **Raspberry Pi 5 (16 GB)** booted from a 240 GB Kingston A400 USB 3.0 SSD.
+Infrastructure-as-code snapshot of **`pihub`** (`192.168.1.10`, Tailscale `100.64.109.88`), running **Debian 13 (Trixie) 64-bit** on a **Raspberry Pi 5 (16 GB)** booted from a **1 TB Samsung 860 QVO** USB 3.0 SSD.
 
 > **Security:** All `.env`, `secrets.yml`, API keys, passwords, and databases are excluded from Git. Use the `*.example` templates when restoring from scratch.
 
@@ -9,7 +9,7 @@ Infrastructure-as-code snapshot of **`pihub`** (`192.168.1.10`, Tailscale `100.6
 ## Architecture Overview
 
 ### Storage Split
-* **240 GB SSD (`/`):** OS, Docker stacks/configs/databases (`~/docker`), and the curated **Retro Console** library (`~/games`, shared via `smb://pihub.local/games`).
+* **1 TB Samsung 860 QVO SSD (`/`):** OS, Docker stacks/configs/databases (`~/docker`), and the curated **Retro Console** library (`~/games`, shared via `smb://pihub.local/games`).
 * **4 TB WD Red Plus CMR (`/mnt/storage`, `LABEL=storage`, `WDC WD40EFZZ`):** Mounted via `/etc/fstab` over USB 3.0 UAS — stores Movies, TV, Music, Usenet/Torrent downloads & seeding, PS5 packages (`/mnt/storage/data/torrents/ps5`, shared read-only via `smb://pihub.local/ps5`), and nightly retro save backups (`/mnt/storage/backups/retro-saves`).
 
 ### Docker Stacks (`docker/`)
